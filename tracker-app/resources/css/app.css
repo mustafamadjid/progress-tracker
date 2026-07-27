@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/livewire/src/Mechanisms/ExtendBlade/Fixtures/*.blade.php';
+@source '../views/**/*.blade.php';
+@source '../../app/Features/**/*.php';
+
+@theme {
+    --font-sans: 'Berkeley Mono', 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+    --color-canvas: #fdfcfc;
+    --color-ink: #201d1d;
+    --color-charcoal: #646262;
+    --color-body: #424245;
+    --color-hairline: rgba(15, 0, 0, 0.12);
+    --color-accent: #007aff;
+    --color-danger: #ff3b30;
+    --color-success: #30d158;
+    --spacing-section: 4rem;
+    --radius-sm: 0.25rem;
+}
+
+@layer base {
+    body {
+        background: var(--color-canvas);
+        color: var(--color-ink);
+        min-height: 100vh;
+    }
+
+    button:focus-visible,
+    a:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+}
+
+@utility max-w-960 {
+    max-width: 60rem;
+}
+
+@media (max-width: 640px) {
+    :root {
+        --spacing-section: 3rem;
+    }
+}

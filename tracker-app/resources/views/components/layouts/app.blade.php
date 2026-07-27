@@ -3,6 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
     @unless(app()->environment('testing'))
         @vite('resources/css/app.css')
     @endunless
@@ -10,7 +11,7 @@
     <title>Roadmap Tracker</title>
 </head>
 <body class="font-sans antialiased text-ink bg-canvas">
-    <nav class="border-b border-hairline px-6 py-3 flex items-center justify-between">
+    <nav class="border-b border-hairline px-4 py-3 flex items-center justify-between sm:px-6">
         <a href="{{ route('dashboard') }}" class="font-bold text-sm tracking-tight no-underline text-ink hover:opacity-70">
             [+] Roadmap Tracker
         </a>
@@ -24,7 +25,7 @@
         </div>
     </nav>
 
-    <main class="max-w-960 mx-auto px-6 py-8">
+    <main class="max-w-960 mx-auto px-4 py-8 sm:px-6">
         {{ $slot }}
     </main>
 

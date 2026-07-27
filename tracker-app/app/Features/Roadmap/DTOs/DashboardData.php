@@ -21,9 +21,14 @@ final readonly class DashboardData
         public int $totalLevels,
     ) {}
 
+    public function hasLearningItems(): bool
+    {
+        return $this->overallProgress->totalItems > 0;
+    }
+
     public function isAllCompleted(): bool
     {
-        return $this->overallProgress->totalItems > 0
+        return $this->hasLearningItems()
             && $this->completedLevels === $this->totalLevels;
     }
 }

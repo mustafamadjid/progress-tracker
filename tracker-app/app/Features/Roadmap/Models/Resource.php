@@ -2,6 +2,7 @@
 
 namespace App\Features\Roadmap\Models;
 
+use Database\Factories\Roadmap\ResourceFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -22,6 +23,11 @@ class Resource extends Model
         'duration_minutes' => 'integer',
         'position' => 'integer',
     ];
+
+    protected static function newFactory(): ResourceFactory
+    {
+        return ResourceFactory::new();
+    }
 
     public function roadmapItem(): BelongsTo
     {

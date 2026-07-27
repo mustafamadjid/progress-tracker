@@ -12,6 +12,7 @@
     --color-charcoal: #646262;
     --color-body: #424245;
     --color-hairline: rgba(15, 0, 0, 0.12);
+    --color-surface-soft: #f8f7f7;
     --color-accent: #007aff;
     --color-danger: #ff3b30;
     --color-success: #30d158;
@@ -20,6 +21,10 @@
 }
 
 @layer base {
+    :root {
+        color-scheme: light;
+    }
+
     body {
         background: var(--color-canvas);
         color: var(--color-ink);

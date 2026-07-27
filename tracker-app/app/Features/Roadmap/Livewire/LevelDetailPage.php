@@ -52,12 +52,19 @@ class LevelDetailPage extends Component
     public function render(ProgressCalculatorService $calculator): View
     {
         $progress = $calculator->calculateLevelProgress($this->level);
+        $hasResources = $this->level->roadmapItems->contains(
+            fn (RoadmapItem $item) => $item->resources->isNotEmpty(),
+        );
 
-        return view('features.roadmap.livewire.level-detail-page', compact('progress'));
+        return view('features.roadmap.livewire.level-detail-page', compact('progress', 'hasResources'));
     }
 
     private function loadLevel(): void
     {
-        $this->level = $this->level->refresh()->load('roadmapItems.progress', 'roadmapItems.resources', 'prerequisite');
+        $this->level = $this->level->refresh()->load([
+            'roadmapItems.progress',
+            'roadmapItems.resources',
+            'prerequisite',
+        ]);
     }
 }

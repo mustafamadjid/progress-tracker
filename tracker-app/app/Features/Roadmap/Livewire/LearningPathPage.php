@@ -2,6 +2,7 @@
 
 namespace App\Features\Roadmap\Livewire;
 
+use App\Features\Roadmap\DTOs\LevelDetailData;
 use App\Features\Roadmap\Enums\LearningPathStatus;
 use App\Features\Roadmap\Models\LearningPath;
 use App\Features\Roadmap\Services\ProgressCalculatorService;
@@ -18,17 +19,18 @@ class LearningPathPage extends Component
     {
         abort_unless($learningPath->status === LearningPathStatus::Published->value, 404);
 
-        $this->learningPath = $learningPath->load('levels.requiredItems.progress');
+        $this->learningPath = $learningPath->load(['levels' => function ($query) {
+            $query->orderBy('position')->with(['requiredItems' => fn ($q) => $q->orderBy('position')->with('progress')]);
+        }]);
     }
 
     public function render(ProgressCalculatorService $calculator): View
     {
         $progress = $calculator->calculateLearningPathProgress($this->learningPath);
-        $levels = $this->learningPath->levels->map(fn ($level) => [
-            'model' => $level,
-            'progress' => $calculator->calculateLevelProgress($level),
-            'status' => $calculator->getLevelStatus($level)->value,
-        ]);
+        $levels = $this->learningPath->levels->map(fn ($level) => new LevelDetailData(
+            $level,
+            $calculator->calculateLevelProgress($level),
+        ));
 
         return view('features.roadmap.livewire.learning-path-page', compact('progress', 'levels'));
     }
